@@ -12,7 +12,7 @@ const CONTACTO = {
 // Ejemplo: "https://github.com/tu-usuario/lucilia-emprendimientos"
 // Así el botón "Abrir la página para subirlo" lleva directo a la carpeta correcta.
 const PUBLICAR = {
-  repositorio: ""
+  repositorio: "https://github.com/juanpacopedro123456789-alt/lucilia-emprendimientos-web"
 };
 
 function linkPedido(texto) {
