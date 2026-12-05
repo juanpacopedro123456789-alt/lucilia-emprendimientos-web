@@ -1,0 +1,20 @@
+# Archivos que NO se suben a GitHub (ni se publican en Netlify)
+
+# Claves y datos privados (si algún día se usan, van acá y en Netlify, nunca en el código)
+.env
+.env.*
+*.key
+*.pem
+secretos*
+
+# Archivos de trabajo que no hacen falta en la página publicada
+img/originales/
+img/lucilia-prueba.jpg
+img/lucilia-nota-gracias.webp
+img/lucilia-souvenirs-armados.webp
+img/chicas/lucilia-souvenirs-armados.webp
+
+# Archivos del sistema
+Thumbs.db
+desktop.ini
+.DS_Store

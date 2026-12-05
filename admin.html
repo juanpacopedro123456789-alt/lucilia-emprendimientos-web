@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mis productos · Lucilia Emprendimientos</title>
+  <link rel="icon" href="img/lucilia-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Nunito+Sans:wght@400;700;800&family=Parisienne&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/fotos.js"></script>
+</head>
+<body>
+
+  <!-- Íconos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-lapiz" viewBox="0 0 24 24"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-copia" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-tacho" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol>
+    <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-subir" viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M5 20h14"/></symbol>
+    <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+    <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-porcentaje" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></symbol>
+    <symbol id="i-externo" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+  </svg>
+
+  <!-- ===== Barra superior ===== -->
+  <header class="barra-sup">
+    <div class="marca">
+      <img src="img/lucilia-logo.jpg" alt="" width="42" height="42">
+      <div><span class="marca__nombre">Lucilia</span><small>Mis productos</small></div>
+    </div>
+    <div class="barra-sup__acciones">
+      <a class="btn btn--suave" href="index.html" target="_blank" rel="noopener"><svg class="ico"><use href="#i-ojo"/></svg><span>Ver mi tienda</span></a>
+      <button class="btn btn--principal" data-abrir="publicar"><svg class="ico"><use href="#i-subir"/></svg><span>Publicar cambios</span><b class="punto" id="puntoCambios" hidden></b></button>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <!-- Aviso de cambios sin publicar -->
+    <div class="aviso-cambios" id="avisoCambios" hidden>
+      <p><strong>Tenés cambios guardados que todavía no están en tu página.</strong> Cuando termines, tocá <em>Publicar cambios</em>.</p>
+      <button class="btn btn--principal btn--chico" data-abrir="publicar">Publicar ahora</button>
+    </div>
+
+    <!-- Bienvenida -->
+    <section class="bienvenida" id="bienvenida">
+      <div>
+        <h1>Hola, este es tu panel</h1>
+        <p>Desde acá cambiás los productos y precios de tu página. Es muy fácil:</p>
+      </div>
+      <ol class="pasos">
+        <li><span>1</span><div><strong>Cambiá lo que quieras</strong><small>Precios, fotos o productos nuevos</small></div></li>
+        <li><span>2</span><div><strong>Tocá "Publicar cambios"</strong><small>Te guiamos paso a paso</small></div></li>
+        <li><span>3</span><div><strong>¡Listo!</strong><small>Tu página se actualiza sola</small></div></li>
+      </ol>
+      <button class="cerrar-bienvenida" id="cerrarBienvenida" aria-label="Ocultar esta ayuda"><svg class="ico"><use href="#i-cerrar"/></svg></button>
+    </section>
+
+    <!-- Resumen -->
+    <section class="resumen">
+      <div class="dato"><span>Productos</span><strong id="datoTotal">0</strong></div>
+      <div class="dato"><span>En la tienda</span><strong id="datoVisibles">0</strong></div>
+      <div class="dato"><span>Ocultos</span><strong id="datoOcultos">0</strong></div>
+      <div class="dato"><span>Precio promedio</span><strong id="datoPromedio">$0</strong></div>
+    </section>
+
+    <!-- Herramientas -->
+    <section class="herramientas">
+      <label class="buscador">
+        <svg class="ico"><use href="#i-buscar"/></svg>
+        <input type="search" id="buscar" placeholder="Buscar un producto…" aria-label="Buscar un producto">
+      </label>
+      <div class="herramientas__botones">
+        <button class="btn btn--suave" data-abrir="precios"><svg class="ico"><use href="#i-porcentaje"/></svg><span>Subir o bajar precios</span></button>
+        <button class="btn btn--acento" id="btnNuevo"><svg class="ico"><use href="#i-mas"/></svg><span>Agregar producto</span></button>
+      </div>
+    </section>
+    <div class="chips" id="filtroCategorias" aria-label="Filtrar por categoría"></div>
+
+    <!-- Lista de productos -->
+    <section class="productos" id="productos" aria-live="polite"></section>
+    <p class="vacio" id="vacio" hidden>No encontramos productos. Probá con otra búsqueda o tocá <strong>Agregar producto</strong>.</p>
+
+    <footer class="pie">
+      <button class="enlace" data-abrir="mas">Más opciones</button>
+    </footer>
+  </main>
+
+  <!-- ===== Editor de producto ===== -->
+  <dialog class="modal modal--grande" id="modalEditor" aria-labelledby="editorTitulo">
+    <form class="editor" id="formEditor" novalidate>
+      <header class="modal__cabecera">
+        <h2 id="editorTitulo">Agregar producto</h2>
+        <button type="button" class="modal__cerrar" data-cerrar aria-label="Cerrar"><svg class="ico"><use href="#i-cerrar"/></svg></button>
+      </header>
+
+      <div class="editor__cuerpo">
+        <div class="editor__campos">
+          <!-- Foto -->
+          <div class="campo">
+            <span class="campo__titulo">1. Foto del producto</span>
+            <label class="zona-foto" id="zonaFoto">
+              <input type="file" accept="image/*" id="archivoFoto" hidden>
+              <span class="zona-foto__vacia" id="zonaVacia">
+                <svg class="ico ico--grande"><use href="#i-foto"/></svg>
+                <strong>Tocá acá para subir una foto</strong>
+                <small>o arrastrala desde tu compu</small>
+              </span>
+              <img class="zona-foto__img" id="fotoElegida" alt="Foto elegida" hidden>
+              <span class="zona-foto__cambiar" id="zonaCambiar" hidden>Tocá para cambiar la foto</span>
+            </label>
+            <details class="mis-fotos">
+              <summary>O elegí una foto que ya está en tu página</summary>
+              <div class="mis-fotos__grilla" id="misFotos"></div>
+            </details>
+            <small class="error" data-error="imagen"></small>
+          </div>
+
+          <!-- Nombre -->
+          <label class="campo">
+            <span class="campo__titulo">2. Nombre</span>
+            <input type="text" name="nombre" maxlength="60" placeholder="Ej: Florero acanalado" autocomplete="off">
+            <small class="error" data-error="nombre"></small>
+          </label>
+
+          <!-- Categoría -->
+          <div class="campo">
+            <span class="campo__titulo">3. Categoría</span>
+            <div class="chips chips--editor" id="chipsCategoria"></div>
+            <input type="text" id="categoriaNueva" maxlength="30" placeholder="Escribí el nombre de la categoría nueva" autocomplete="off" hidden>
+            <small class="error" data-error="categoria"></small>
+          </div>
+
+          <!-- Precio -->
+          <label class="campo">
+            <span class="campo__titulo">4. Precio</span>
+            <span class="precio-campo"><span>$</span><input type="text" name="precio" inputmode="numeric" placeholder="3000" autocomplete="off"></span>
+            <small class="ayuda">Escribí solo el número. En tu página se va a ver así: <b id="precioMuestra">$0</b></small>
+            <small class="error" data-error="precio"></small>
+          </label>
+
+          <!-- Descripción -->
+          <label class="campo">
+            <span class="campo__titulo">5. Descripción <em>(opcional)</em></span>
+            <textarea name="descripcion" rows="2" maxlength="160" placeholder="Ej: Florero de yeso con terminación marmolada"></textarea>
+          </label>
+
+          <!-- Visible -->
+          <label class="interruptor-fila">
+            <input type="checkbox" name="disponible" checked>
+            <span class="interruptor" aria-hidden="true"></span>
+            <span>Mostrar este producto en la tienda</span>
+          </label>
+        </div>
+
+        <!-- Vista previa -->
+        <aside class="vista-previa" aria-label="Vista previa">
+          <span class="campo__titulo">Así se va a ver en tu página</span>
+          <article class="tarjeta-previa">
+            <div class="tarjeta-previa__foto" id="previaFoto"><span class="tarjeta-previa__cat" id="previaCat">Categoría</span></div>
+            <div class="tarjeta-previa__info">
+              <h3 id="previaNombre">Nombre del producto</h3>
+              <p id="previaDesc"></p>
+              <div class="tarjeta-previa__pie"><span id="previaPrecio">$0</span><b>Agregar</b></div>
+            </div>
+          </article>
+          <p class="previa-oculto" id="previaOculto" hidden>Este producto está oculto: no se va a ver en la tienda.</p>
+        </aside>
+      </div>
+
+      <footer class="modal__pie">
+        <button type="button" class="btn btn--suave" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn btn--acento"><svg class="ico"><use href="#i-check"/></svg><span>Guardar producto</span></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ===== Publicar ===== -->
+  <dialog class="modal" id="modalPublicar" aria-labelledby="publicarTitulo">
+    <header class="modal__cabecera">
+      <h2 id="publicarTitulo">Publicar los cambios en tu página</h2>
+      <button type="button" class="modal__cerrar" data-cerrar aria-label="Cerrar"><svg class="ico"><use href="#i-cerrar"/></svg></button>
+    </header>
+    <div class="modal__cuerpo">
+      <ol class="guia">
+        <li>
+          <span class="guia__num">1</span>
+          <div>
+            <strong>Descargá el archivo con tus productos</strong>
+            <p>Se guarda en tu carpeta <em>Descargas</em> con el nombre <b>productos.js</b>.</p>
+            <button class="btn btn--principal" id="btnDescargar"><svg class="ico"><use href="#i-bajar"/></svg><span>Descargar archivo</span></button>
+            <small class="hecho" id="descargado" hidden><svg class="ico"><use href="#i-check"/></svg> Descargado</small>
+          </div>
+        </li>
+        <li>
+          <span class="guia__num">2</span>
+          <div>
+            <strong>Subilo a tu página</strong>
+            <p>Tocá el botón de abajo. Se abre una página donde tenés que <b>arrastrar el archivo productos.js</b> y después tocar el botón verde <b>Commit changes</b>.</p>
+            <a class="btn btn--suave" id="btnAbrirGithub" href="https://github.com" target="_blank" rel="noopener"><svg class="ico"><use href="#i-externo"/></svg><span>Abrir la página para subirlo</span></a>
+          </div>
+        </li>
+        <li>
+          <span class="guia__num">3</span>
+          <div>
+            <strong>¡Listo!</strong>
+            <p>En uno o dos minutos tu página se actualiza sola. Podés comprobarlo tocando <em>Ver mi tienda</em>.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="nota">¿Te resulta difícil? Mandale el archivo <b>productos.js</b> por WhatsApp a quien te hizo la página y lo sube por vos.</p>
+    </div>
+  </dialog>
+
+  <!-- ===== Subir o bajar precios ===== -->
+  <dialog class="modal" id="modalPrecios" aria-labelledby="preciosTitulo">
+    <form id="formPrecios" novalidate>
+      <header class="modal__cabecera">
+        <h2 id="preciosTitulo">Subir o bajar todos los precios</h2>
+        <button type="button" class="modal__cerrar" data-cerrar aria-label="Cerrar"><svg class="ico"><use href="#i-cerrar"/></svg></button>
+      </header>
+      <div class="modal__cuerpo">
+        <div class="opciones">
+          <label><input type="radio" name="sentido" value="1" checked><span>Subir precios</span></label>
+          <label><input type="radio" name="sentido" value="-1"><span>Bajar precios</span></label>
+        </div>
+        <label class="campo">
+          <span class="campo__titulo">¿Cuánto por ciento?</span>
+          <span class="precio-campo precio-campo--derecha"><input type="text" name="porcentaje" inputmode="numeric" value="10" autocomplete="off"><span>%</span></span>
+        </label>
+        <div class="ejemplo" id="ejemploPrecios"></div>
+        <p class="nota">Los precios se redondean a la decena más cercana (por ejemplo, $3.296 queda en $3.300).</p>
+      </div>
+      <footer class="modal__pie">
+        <button type="button" class="btn btn--suave" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn btn--acento"><span>Aplicar a todos</span></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ===== Más opciones ===== -->
+  <dialog class="modal" id="modalMas" aria-labelledby="masTitulo">
+    <header class="modal__cabecera">
+      <h2 id="masTitulo">Más opciones</h2>
+      <button type="button" class="modal__cerrar" data-cerrar aria-label="Cerrar"><svg class="ico"><use href="#i-cerrar"/></svg></button>
+    </header>
+    <div class="modal__cuerpo lista-opciones">
+      <button class="opcion" id="btnImportar"><strong>Cargar un archivo de productos</strong><small>Si tenés un productos.js guardado, lo podés volver a cargar acá.</small></button>
+      <button class="opcion opcion--peligro" id="btnRestaurar"><strong>Deshacer todos los cambios</strong><small>Vuelve a la lista que está publicada en tu página ahora.</small></button>
+      <input type="file" id="archivoImportar" accept=".js,.json" hidden>
+    </div>
+  </dialog>
+
+  <!-- ===== Confirmar ===== -->
+  <dialog class="modal modal--chico" id="modalConfirmar" aria-labelledby="confirmarTitulo">
+    <div class="modal__cuerpo">
+      <h2 id="confirmarTitulo">¿Seguro?</h2>
+      <p id="confirmarTexto"></p>
+    </div>
+    <footer class="modal__pie">
+      <button type="button" class="btn btn--suave" data-cerrar>Cancelar</button>
+      <button type="button" class="btn btn--peligro" id="confirmarSi">Sí, continuar</button>
+    </footer>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
