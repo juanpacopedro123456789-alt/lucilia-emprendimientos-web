@@ -51,7 +51,7 @@ document.addEventListener("click", (e) => {
   if (a) {
     const destino = { publicar: "modalPublicar", precios: "modalPrecios", mas: "modalMas" }[a.dataset.abrir];
     if (destino === "modalPrecios") actualizarEjemplo();
-    if (destino === "modalPublicar") $("descargado").hidden = true;
+    if (destino === "modalPublicar") { $("descargado").hidden = true; $("copiado").hidden = true; }
     if (destino) abrir(destino);
   }
 });
@@ -391,28 +391,58 @@ formPrecios.addEventListener("submit", (e) => {
 });
 
 // ---------- Publicar ----------
+// Se pega directo en js/productos.js en GitHub, así el nombre del archivo
+// nunca cambia (al descargar, el navegador lo renombra a "productos (1).js").
 if (typeof PUBLICAR !== "undefined" && PUBLICAR.repositorio) {
-  $("btnAbrirGithub").href = PUBLICAR.repositorio.replace(/\/$/, "") + "/upload/main/js";
+  $("btnAbrirGithub").href = PUBLICAR.repositorio.replace(/\/$/, "") + "/edit/main/js/productos.js";
 }
-$("btnDescargar").addEventListener("click", () => {
+function contenidoProductos() {
   const version = new Date().toISOString().slice(0, 19);
-  const contenido =
-`// =====================================================
+  return `// =====================================================
 // LISTA DE PRODUCTOS DE LUCILIA EMPRENDIMIENTOS
 // Generado desde el panel el ${new Date().toLocaleString("es-AR")}
 // =====================================================
 window.PRODUCTOS_VERSION = "${version}";
 window.PRODUCTOS_BASE = ${JSON.stringify(productos, null, 2)};
 `;
+}
+async function copiarTexto(texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    return true;
+  } catch (e) {
+    const t = document.createElement("textarea");
+    t.value = texto;
+    t.setAttribute("readonly", "");
+    t.style.position = "fixed";
+    t.style.opacity = "0";
+    document.body.appendChild(t);
+    t.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+    t.remove();
+    return ok;
+  }
+}
+$("btnCopiarProductos").addEventListener("click", async () => {
+  const ok = await copiarTexto(contenidoProductos());
+  if (ok) {
+    $("copiado").hidden = false;
+    avisar("Productos copiados. Ahora seguí con el paso 2.");
+  } else {
+    avisar("No se pudo copiar. Usá la opción de descargar el archivo.");
+  }
+});
+$("btnDescargar").addEventListener("click", () => {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([contenido], { type: "text/javascript" }));
+  a.href = URL.createObjectURL(new Blob([contenidoProductos()], { type: "text/javascript" }));
   a.download = "productos.js";
   document.body.appendChild(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   $("descargado").hidden = false;
-  avisar("Archivo descargado. Ahora seguí con el paso 2.");
+  avisar("Archivo descargado. Mandalo por WhatsApp para que lo suban.");
 });
 
 // ---------- Más opciones ----------

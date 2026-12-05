@@ -21,6 +21,7 @@
     <symbol id="i-copia" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
     <symbol id="i-tacho" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol>
     <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
     <symbol id="i-subir" viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M5 20h14"/></symbol>
     <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
     <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -194,18 +195,18 @@
         <li>
           <span class="guia__num">1</span>
           <div>
-            <strong>Descargá el archivo con tus productos</strong>
-            <p>Se guarda en tu carpeta <em>Descargas</em> con el nombre <b>productos.js</b>.</p>
-            <button class="btn btn--principal" id="btnDescargar"><svg class="ico"><use href="#i-bajar"/></svg><span>Descargar archivo</span></button>
-            <small class="hecho" id="descargado" hidden><svg class="ico"><use href="#i-check"/></svg> Descargado</small>
+            <strong>Copiá tus productos</strong>
+            <p>Tocá el botón y se copian todos tus productos, listos para pegar.</p>
+            <button class="btn btn--principal" id="btnCopiarProductos"><svg class="ico"><use href="#i-copiar"/></svg><span>Copiar mis productos</span></button>
+            <small class="hecho" id="copiado" hidden><svg class="ico"><use href="#i-check"/></svg> Copiado</small>
           </div>
         </li>
         <li>
           <span class="guia__num">2</span>
           <div>
-            <strong>Subilo a tu página</strong>
-            <p>Tocá el botón de abajo. Se abre una página donde tenés que <b>arrastrar el archivo productos.js</b> y después tocar el botón verde <b>Commit changes</b>.</p>
-            <a class="btn btn--suave" id="btnAbrirGithub" href="https://github.com" target="_blank" rel="noopener"><svg class="ico"><use href="#i-externo"/></svg><span>Abrir la página para subirlo</span></a>
+            <strong>Pegalo en tu página</strong>
+            <p>Tocá el botón de abajo. Se abre GitHub con un texto largo. Tocá adentro del texto, <b>seleccioná todo</b> (en la compu: <b>Ctrl + A</b>) y <b>pegá</b> (<b>Ctrl + V</b>). Después tocá el botón verde <b>Commit changes</b> y otra vez <b>Commit changes</b>.</p>
+            <a class="btn btn--suave" id="btnAbrirGithub" href="https://github.com" target="_blank" rel="noopener"><svg class="ico"><use href="#i-externo"/></svg><span>Abrir la página para pegarlo</span></a>
           </div>
         </li>
         <li>
@@ -216,7 +217,8 @@
           </div>
         </li>
       </ol>
-      <p class="nota">¿Te resulta difícil? Mandale el archivo <b>productos.js</b> por WhatsApp a quien te hizo la página y lo sube por vos.</p>
+      <p class="nota">¿Te resulta difícil? Tocá <button type="button" class="enlace" id="btnDescargar">descargar el archivo</button> y mandáselo por WhatsApp a quien te hizo la página, que lo sube por vos.</p>
+      <small class="hecho" id="descargado" hidden><svg class="ico"><use href="#i-check"/></svg> Descargado</small>
     </div>
   </dialog>
 
