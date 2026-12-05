@@ -1,8 +1,8 @@
 // =====================================================
 // LISTA DE PRODUCTOS DE LUCILIA EMPRENDIMIENTOS
-// Generado desde el panel el 5/12/2026, 02:47:07
+// Generado desde el panel el 5/12/2026, 11:36:17
 // =====================================================
-window.PRODUCTOS_VERSION = "2026-12-05T05:47:07";
+window.PRODUCTOS_VERSION = "2026-12-05T14:36:17";
 window.PRODUCTOS_BASE = [
   {
     "id": "p1",
