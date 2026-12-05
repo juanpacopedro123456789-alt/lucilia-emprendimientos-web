@@ -1,18 +1,9 @@
 // =====================================================
 // LISTA DE PRODUCTOS DE LUCILIA EMPRENDIMIENTOS
-// Generado desde el panel el 5/12/2026, 02:08:20
+// Generado desde el panel el 5/12/2026, 02:14:27
 // =====================================================
-window.PRODUCTOS_VERSION = "2026-12-05T05:08:20";
+window.PRODUCTOS_VERSION = "2026-12-05T05:14:27";
 window.PRODUCTOS_BASE = [
-  {
-    "id": "pmx9yc3d7bvv",
-    "nombre": "s",
-    "categoria": "Deco hogar",
-    "precio": 111111,
-    "descripcion": "",
-    "imagen": "",
-    "disponible": true
-  },
   {
     "id": "p1",
     "nombre": "Set de tag aromático",
