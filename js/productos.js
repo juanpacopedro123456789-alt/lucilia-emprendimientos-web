@@ -1,14 +1,14 @@
 // =====================================================
 // LISTA DE PRODUCTOS DE LUCILIA EMPRENDIMIENTOS
-// Generado desde el panel el 5/12/2026, 02:14:27
+// Generado desde el panel el 5/12/2026, 02:24:35
 // =====================================================
-window.PRODUCTOS_VERSION = "2026-12-05T05:14:27";
+window.PRODUCTOS_VERSION = "2026-12-05T05:24:35";
 window.PRODUCTOS_BASE = [
   {
     "id": "p1",
     "nombre": "Set de tag aromático",
     "categoria": "Aromas",
-    "precio": 10000,
+    "precio": 13000,
     "imagen": "img/lucilia-set-tag-aromatico.webp",
     "descripcion": "Flores de yeso con aromatizante, en caja lista para regalar.",
     "disponible": true
