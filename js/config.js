@@ -17,5 +17,9 @@ const PUBLICAR = {
 
 function linkPedido(texto) {
   if (CONTACTO.whatsapp) return `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(texto)}`;
-  return `https://ig.me/m/${CONTACTO.instagram}`;
+  // En el celular, ig.me abre directo el chat en la app de Instagram.
+  // En la compu, ig.me suele fallar (error 429), así que abrimos el perfil.
+  const esCelular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (esCelular) return `https://ig.me/m/${CONTACTO.instagram}`;
+  return `https://www.instagram.com/${CONTACTO.instagram}/`;
 }

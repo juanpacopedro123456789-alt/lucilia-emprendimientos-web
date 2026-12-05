@@ -15,14 +15,31 @@ function abrirPedido(texto) {
     window.open(linkPedido(texto), "_blank", "noopener");
     return;
   }
-  const abrir = () => window.open(linkPedido(texto), "_blank", "noopener");
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(texto).then(() => {
-      avisar("Copiamos tu pedido. Pegalo en el chat de Instagram");
-      abrir();
-    }, abrir);
-  } else {
-    abrir();
+  // Primero empieza a copiar (con la página todavía activa) y en el mismo clic
+  // abre Instagram, así el navegador no bloquea la pestaña nueva.
+  const copiado = copiarPedido(texto);
+  window.open(linkPedido(texto), "_blank", "noopener");
+  const esCelular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const aviso = esCelular
+    ? "Copiamos tu pedido. Pegalo en el chat de Instagram"
+    : "Copiamos tu pedido. Tocá \"Enviar mensaje\" en Instagram y pegalo";
+  copiado.then((ok) => { if (ok) avisar(aviso); });
+}
+async function copiarPedido(texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    return true;
+  } catch (e) {
+    const t = document.createElement("textarea");
+    t.value = texto;
+    t.style.position = "fixed";
+    t.style.opacity = "0";
+    document.body.appendChild(t);
+    t.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+    t.remove();
+    return ok;
   }
 }
 
