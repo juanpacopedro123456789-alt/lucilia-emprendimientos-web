@@ -263,6 +263,10 @@ function actualizarPrevia() {
   $("previaOculto").hidden = form.disponible.checked;
   $("previaVideo").hidden = !leerVideo(form.video.value);
 }
+form.addEventListener("input", (e) => {
+  if (e.target.name && e.target.name !== "video") limpiarError(e.target.name);
+  actualizarPrevia();
+});
 
 // ---------- Video del producto (link de Instagram, TikTok o YouTube) ----------
 let videoMostrado = null;
