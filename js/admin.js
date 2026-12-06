@@ -368,9 +368,12 @@ async function mostrarVideoElegido() {
   const vid = $("videoElegido");
   if (videoUrlTemporal) { URL.revokeObjectURL(videoUrlTemporal); videoUrlTemporal = ""; }
   $("videoProceso").hidden = true;
+  const clip = $("previaClip");
   if (!videoActual) {
     vid.hidden = true;
     vid.removeAttribute("src");
+    clip.hidden = true;
+    clip.removeAttribute("src");
     $("videoVacio").hidden = false;
     $("videoAcciones").hidden = true;
     $("zonaVideo").classList.remove("con-video");
@@ -393,6 +396,9 @@ async function mostrarVideoElegido() {
   vid.src = src;
   vid.hidden = false;
   vid.play().catch(() => {});
+  clip.src = src;
+  clip.hidden = false;
+  clip.play().catch(() => {});
   $("zonaVideo").classList.add("con-video");
   $("videoEstado").textContent = estado;
   $("videoAcciones").hidden = false;
