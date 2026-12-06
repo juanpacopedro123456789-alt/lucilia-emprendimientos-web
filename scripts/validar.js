@@ -38,4 +38,7 @@ if (problemas.length) {
   process.exit(1);
 }
 
+const faltan = lista.filter((p) => /^videos\//.test(p.video || "") && !fs.existsSync(path.join(__dirname, "..", p.video)));
+if (faltan.length) console.warn("Aviso: todavía no se subieron estos videos (se va a ver la foto): " + faltan.map((p) => p.video).join(", "));
+
 console.log(`productos.js OK: ${lista.length} productos (versión ${ventana.PRODUCTOS_VERSION || "sin versión"}).`);

@@ -61,6 +61,9 @@ function leerVideo(link) {
   if ((m = url.match(/tiktok\.com\/.*\/video\/(\d+)/i))) {
     return { tipo: "tiktok", vertical: true, embed: `https://www.tiktok.com/embed/v2/${m[1]}` };
   }
+  if (/^videos\/[\w.-]+\.(mp4|webm)$/i.test(url)) {
+    return { tipo: "archivo", vertical: false, embed: url, propio: true };
+  }
   if (/^https:\/\/\S+\.(mp4|webm|mov)(\?\S*)?$/i.test(url)) {
     return { tipo: "archivo", vertical: false, embed: url };
   }

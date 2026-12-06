@@ -28,6 +28,7 @@
     <symbol id="i-porcentaje" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
     <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
     <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></symbol>
     <symbol id="i-externo" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
   </svg>
@@ -157,13 +158,26 @@
           <!-- Video -->
           <div class="campo">
             <span class="campo__titulo">6. Video <em>(opcional)</em></span>
-            <input type="url" name="video" placeholder="Pegá el link de un Reel de Instagram, TikTok o YouTube" autocomplete="off" inputmode="url">
-            <small class="ayuda">En Instagram: abrí el Reel, tocá los tres puntitos y elegí <b>Copiar enlace</b>. Después pegalo acá.</small>
-            <small class="error" data-error="video"></small>
-            <div class="video-previa" id="videoPrevia" hidden>
-              <div class="video-previa__marco" id="videoPreviaMarco"></div>
+            <label class="zona-foto zona-video" id="zonaVideo">
+              <input type="file" accept="video/*" id="archivoVideo" hidden>
+              <span class="zona-foto__vacia" id="videoVacio">
+                <svg class="ico ico--grande"><use href="#i-video"/></svg>
+                <strong>Tocá acá para subir un video</strong>
+                <small>Hasta 1 minuto. Lo achicamos solo para que la página cargue rápido.</small>
+              </span>
+              <span class="video-proceso" id="videoProceso" hidden>
+                <span class="video-proceso__texto" id="videoProcesoTexto">Preparando el video…</span>
+                <span class="barra"><span id="videoBarra"></span></span>
+                <small>No cierres esta ventana</small>
+              </span>
+              <video class="zona-video__previa" id="videoElegido" muted loop playsinline hidden></video>
+            </label>
+            <div class="video-acciones" id="videoAcciones" hidden>
+              <small class="video-estado" id="videoEstado"></small>
+              <button type="button" class="accion" id="videoCambiar"><svg class="ico"><use href="#i-video"/></svg>Cambiar</button>
               <button type="button" class="accion" id="videoQuitar"><svg class="ico"><use href="#i-cerrar"/></svg>Quitar video</button>
             </div>
+            <small class="error" data-error="video"></small>
           </div>
 
           <!-- Visible -->
@@ -203,6 +217,16 @@
       <button type="button" class="modal__cerrar" data-cerrar aria-label="Cerrar"><svg class="ico"><use href="#i-cerrar"/></svg></button>
     </header>
     <div class="modal__cuerpo">
+      <div class="videos-pendientes" id="videosPendientes" hidden>
+        <strong>Primero: subí los videos nuevos</strong>
+        <p>Estos videos todavía no están en tu página. Descargalos, tocá <b>Abrir la carpeta de videos</b>, arrastralos ahí y tocá el botón verde <b>Commit changes</b>.</p>
+        <ul id="listaVideosPendientes"></ul>
+        <div class="videos-pendientes__botones">
+          <button type="button" class="btn btn--principal btn--chico" id="btnBajarVideos"><svg class="ico"><use href="#i-bajar"/></svg><span>Descargar videos</span></button>
+          <a class="btn btn--suave btn--chico" id="btnCarpetaVideos" href="https://github.com" target="_blank" rel="noopener"><svg class="ico"><use href="#i-externo"/></svg><span>Abrir la carpeta de videos</span></a>
+        </div>
+        <label class="videos-pendientes__listo"><input type="checkbox" id="videosSubidos"> Ya los subí</label>
+      </div>
       <ol class="guia">
         <li>
           <span class="guia__num">1</span>

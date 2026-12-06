@@ -1,0 +1,2 @@
+Acá van los videos de los productos.
+Se suben desde el panel (admin) con "Publicar cambios".

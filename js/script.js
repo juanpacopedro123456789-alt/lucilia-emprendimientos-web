@@ -55,6 +55,7 @@ function tarjeta(p, i) {
       <div class="producto__foto" data-ampliar="${i}">
         <img src="${escaparHTML(miniaturaFoto(p.imagen))}" alt="${escaparHTML(p.nombre)}" loading="lazy" decoding="async" width="600" height="600">
         <span class="producto__cat">${escaparHTML(p.categoria)}</span>
+        ${leerVideo(p.video)?.propio ? `<video class="producto__clip" data-clip="${escaparHTML(p.video)}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ""}
         ${leerVideo(p.video) ? `<button type="button" class="producto__video" data-video="${escaparHTML(p.id)}" aria-label="Ver video de ${escaparHTML(p.nombre)}"><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Ver video</span></button>` : ""}
       </div>
       <div class="producto__info">
@@ -75,6 +76,7 @@ function listaFiltrada() {
 function mostrarProductos() {
   const lista = listaFiltrada();
   contenedor.innerHTML = lista.map(tarjeta).join("");
+  activarClips();
   $("vacio").hidden = lista.length > 0;
 }
 
@@ -315,6 +317,27 @@ document.querySelectorAll(".revelar").forEach((el) => observador.observe(el));
 
 $("anio").textContent = new Date().getFullYear();
 
+// ---------- Vista previa en movimiento (videos propios) ----------
+// Cada video arranca solo, sin sonido, cuando la tarjeta se ve en pantalla.
+// Si el archivo todavía no está subido, queda la foto.
+const observadorClips = "IntersectionObserver" in window ? new IntersectionObserver((entradas) => {
+  entradas.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting) {
+      if (!v.src) v.src = v.dataset.clip;
+      v.play().catch(() => {});
+    } else if (!v.paused) v.pause();
+  });
+}, { rootMargin: "120px" }) : null;
+function activarClips() {
+  const ahorroDatos = navigator.connection && navigator.connection.saveData;
+  contenedor.querySelectorAll(".producto__clip").forEach((v) => {
+    v.addEventListener("playing", () => v.classList.add("andando"), { once: true });
+    v.addEventListener("error", () => v.remove(), { once: true });
+    if (ahorroDatos || !observadorClips) return;
+    observadorClips.observe(v);
+  });
+}
+
 // ---------- Visor de videos ----------
 const videoVisor = $("videoVisor");
 function abrirVideo(p) {
@@ -324,7 +347,12 @@ function abrirVideo(p) {
   $("videoPrecio").textContent = formatearPrecio(p.precio);
   const marco = $("videoMarco");
   marco.classList.toggle("vertical", info.vertical);
+  marco.classList.toggle("archivo", info.tipo === "archivo");
   marco.innerHTML = htmlVideo(info, true);
+  const vid = marco.querySelector("video");
+  if (vid) vid.addEventListener("error", () => {
+    marco.innerHTML = '<p class="video-visor__error">Este video todavía no está disponible. Probá en un ratito.</p>';
+  }, { once: true });
   $("videoPedir").dataset.id = p.id;
   videoVisor.hidden = false;
   document.body.style.overflow = "hidden";
