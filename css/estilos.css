@@ -395,5 +395,6 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); margin-bottom: 1rem; }
 .pago__pasos p { color: var(--texto-suave); font-size: .92rem; }
 .pago__alias { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .6rem; }
 .pago__alias code { font: 800 1.15rem var(--cuerpo); letter-spacing: .03em; color: var(--texto); background: var(--secundario-claro); padding: .45rem .9rem; border-radius: 12px; }
+.pago__copiado[hidden] { display: none; }
 .pago__copiado { display: block; margin-top: .4rem; color: var(--secundario-osc); font-weight: 700; }
 .pago__enviar { width: 100%; justify-content: center; }
