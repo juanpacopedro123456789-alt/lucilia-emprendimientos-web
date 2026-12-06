@@ -113,6 +113,7 @@ function tarjeta(p) {
         ${foto}
         <span class="producto__cat">${escaparHTML(p.categoria || "Sin categoría")}</span>
         ${visible ? "" : '<span class="producto__estado">Oculto</span>'}
+        ${p.video ? '<span class="insignia-video"><svg class="ico-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</span>' : ""}
       </div>
       <div class="producto__info">
         <div class="producto__nombre">${escaparHTML(p.nombre)}</div>
@@ -260,7 +261,43 @@ function actualizarPrevia() {
   $("previaDesc").textContent = form.descripcion.value.trim();
   $("previaCat").textContent = categoriaActual || "Categoría";
   $("previaOculto").hidden = form.disponible.checked;
+  $("previaVideo").hidden = !leerVideo(form.video.value);
 }
+
+// Vista previa del video dentro del editor
+let videoMostrado = null;
+function mostrarVideoPrevia() {
+  const link = form.video.value.trim();
+  const info = leerVideo(link);
+  if (!info) {
+    $("videoPrevia").hidden = true;
+    $("videoPreviaMarco").innerHTML = "";
+    videoMostrado = null;
+    return;
+  }
+  if (videoMostrado === info.embed) return;
+  videoMostrado = info.embed;
+  const marco = $("videoPreviaMarco");
+  marco.classList.toggle("vertical", info.vertical);
+  marco.innerHTML = htmlVideo(info, false).replace("autoplay=1", "autoplay=0");
+  $("videoPrevia").hidden = false;
+}
+form.video.addEventListener("input", () => {
+  const problema = problemaVideo(form.video.value);
+  if (problema && form.video.value.trim().length > 12) mostrarError("video", problema);
+  else limpiarError("video");
+  mostrarVideoPrevia();
+});
+form.video.addEventListener("change", () => {
+  const problema = problemaVideo(form.video.value);
+  if (problema) mostrarError("video", problema);
+});
+$("videoQuitar").addEventListener("click", () => {
+  form.video.value = "";
+  limpiarError("video");
+  mostrarVideoPrevia();
+  actualizarPrevia();
+});
 form.addEventListener("input", (e) => {
   if (e.target.name) limpiarError(e.target.name);
   actualizarPrevia();
@@ -275,6 +312,8 @@ function abrirEditor(p) {
   form.precio.value = d.precio === "" ? "" : Number(d.precio) || 0;
   form.descripcion.value = d.descripcion || "";
   form.disponible.checked = d.disponible !== false;
+  form.video.value = d.video || "";
+  videoMostrado = null;
   categoriaActual = d.categoria || "";
   $("categoriaNueva").hidden = true;
   $("categoriaNueva").value = "";
@@ -284,6 +323,7 @@ function abrirEditor(p) {
   mostrarFoto(d.imagen);
   pintarChipsCategoria();
   actualizarPrevia();
+  mostrarVideoPrevia();
   abrir("modalEditor");
 }
 $("btnNuevo").addEventListener("click", () => abrirEditor(null));
@@ -308,6 +348,9 @@ form.addEventListener("submit", (e) => {
   if (!nombre) { mostrarError("nombre", "Escribí el nombre del producto."); ok = false; }
   if (!categoriaActual) { mostrarError("categoria", "Elegí una categoría o creá una nueva."); ok = false; }
   if (!precio) { mostrarError("precio", "Escribí el precio (solo números)."); ok = false; }
+  const video = form.video.value.trim();
+  const problema = problemaVideo(video);
+  if (problema) { mostrarError("video", problema); ok = false; }
   if (!ok) {
     const primero = form.querySelector(".con-error");
     if (primero) primero.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -319,10 +362,14 @@ form.addEventListener("submit", (e) => {
     precio,
     descripcion: form.descripcion.value.trim(),
     imagen: fotoActual,
+    video,
     disponible: form.disponible.checked,
   };
+  if (!datos.video) delete datos.video;
   if (editandoId) {
-    Object.assign(productos.find((p) => p.id === editandoId), datos);
+    const existente = productos.find((p) => p.id === editandoId);
+    Object.assign(existente, datos);
+    if (!datos.video) delete existente.video;
     if (guardar("Cambios guardados")) $("modalEditor").close();
   } else {
     productos.unshift({ id: nuevoId(), ...datos });

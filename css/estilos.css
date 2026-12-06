@@ -398,3 +398,24 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); margin-bottom: 1rem; }
 .pago__copiado[hidden] { display: none; }
 .pago__copiado { display: block; margin-top: .4rem; color: var(--secundario-osc); font-weight: 700; }
 .pago__enviar { width: 100%; justify-content: center; }
+
+/* Botón "Ver video" sobre la foto del producto */
+.producto__foto { position: relative; }
+.producto__video { position: absolute; left: 50%; bottom: .8rem; transform: translateX(-50%); display: inline-flex; align-items: center; gap: .4rem; padding: .5rem 1rem .5rem .55rem; border-radius: 999px; background: rgba(255,255,255,.94); color: var(--principal-osc); font-weight: 800; font-size: .85rem; box-shadow: 0 8px 20px -8px rgba(60,30,45,.45); z-index: 2; white-space: nowrap; transition: transform var(--t), background var(--t), color var(--t); }
+.producto__video:hover { background: var(--acento); color: #fff; transform: translateX(-50%) translateY(-2px); }
+.ico-play { width: 26px; height: 26px; padding: 6px; border-radius: 50%; background: var(--acento); fill: #fff; flex: none; }
+.producto__video:hover .ico-play { background: #fff; fill: var(--acento); }
+@media (max-width: 600px) { .producto__video { font-size: .78rem; padding: .4rem .8rem .4rem .45rem; } .producto__video .ico-play { width: 22px; height: 22px; padding: 5px; } }
+
+/* Ventana del video */
+.video-visor { position: fixed; inset: 0; z-index: 105; background: rgba(40, 24, 34, .9); display: grid; place-items: center; padding: 1rem; animation: aparecer .25s ease; }
+.video-visor[hidden] { display: none; }
+.video-visor__caja { position: relative; width: min(420px, 100%); max-height: calc(100vh - 2rem); display: flex; flex-direction: column; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+.video-visor__cerrar { position: absolute; top: .6rem; right: .6rem; z-index: 2; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.55); color: #fff; }
+.video-visor__cerrar .icono { width: 22px; height: 22px; }
+.video-visor__marco { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #111; flex: 1 1 auto; }
+.video-visor__marco.vertical { aspect-ratio: 9 / 16; max-height: calc(100vh - 9rem); }
+.video-visor__marco iframe, .video-visor__marco video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; background: #111; }
+.video-visor__pie { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1.1rem; }
+.video-visor__pie h3 { font-size: 1.05rem; margin-bottom: .1rem; }
+.video-visor__pie .precio { font-size: 1.15rem; }

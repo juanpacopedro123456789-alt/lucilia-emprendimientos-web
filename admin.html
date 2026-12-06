@@ -154,6 +154,18 @@
             <textarea name="descripcion" rows="2" maxlength="160" placeholder="Ej: Florero de yeso con terminación marmolada"></textarea>
           </label>
 
+          <!-- Video -->
+          <div class="campo">
+            <span class="campo__titulo">6. Video <em>(opcional)</em></span>
+            <input type="url" name="video" placeholder="Pegá el link de un Reel de Instagram, TikTok o YouTube" autocomplete="off" inputmode="url">
+            <small class="ayuda">En Instagram: abrí el Reel, tocá los tres puntitos y elegí <b>Copiar enlace</b>. Después pegalo acá.</small>
+            <small class="error" data-error="video"></small>
+            <div class="video-previa" id="videoPrevia" hidden>
+              <div class="video-previa__marco" id="videoPreviaMarco"></div>
+              <button type="button" class="accion" id="videoQuitar"><svg class="ico"><use href="#i-cerrar"/></svg>Quitar video</button>
+            </div>
+          </div>
+
           <!-- Visible -->
           <label class="interruptor-fila">
             <input type="checkbox" name="disponible" checked>
@@ -166,7 +178,7 @@
         <aside class="vista-previa" aria-label="Vista previa">
           <span class="campo__titulo">Así se va a ver en tu página</span>
           <article class="tarjeta-previa">
-            <div class="tarjeta-previa__foto" id="previaFoto"><span class="tarjeta-previa__cat" id="previaCat">Categoría</span></div>
+            <div class="tarjeta-previa__foto" id="previaFoto"><span class="tarjeta-previa__cat" id="previaCat">Categoría</span><span class="insignia-video" id="previaVideo" hidden><svg class="ico-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver video</span></div>
             <div class="tarjeta-previa__info">
               <h3 id="previaNombre">Nombre del producto</h3>
               <p id="previaDesc"></p>

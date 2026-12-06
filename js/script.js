@@ -55,6 +55,7 @@ function tarjeta(p, i) {
       <div class="producto__foto" data-ampliar="${i}">
         <img src="${escaparHTML(miniaturaFoto(p.imagen))}" alt="${escaparHTML(p.nombre)}" loading="lazy" decoding="async" width="600" height="600">
         <span class="producto__cat">${escaparHTML(p.categoria)}</span>
+        ${leerVideo(p.video) ? `<button type="button" class="producto__video" data-video="${escaparHTML(p.id)}" aria-label="Ver video de ${escaparHTML(p.nombre)}"><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Ver video</span></button>` : ""}
       </div>
       <div class="producto__info">
         <h3>${escaparHTML(p.nombre)}</h3>
@@ -101,6 +102,12 @@ contenedor.addEventListener("click", (e) => {
     const p = productos.find((x) => x.id === pedir.dataset.pedir);
     cambiarCantidad(p.id, 1);
     avisar(`${p.nombre} agregado a tu pedido`);
+    return;
+  }
+  const conVideo = e.target.closest("[data-video]");
+  if (conVideo) {
+    const p = productos.find((x) => x.id === conVideo.dataset.video);
+    if (p) abrirVideo(p);
     return;
   }
   const foto = e.target.closest("[data-ampliar]");
@@ -307,3 +314,33 @@ const observador = new IntersectionObserver((entradas) => {
 document.querySelectorAll(".revelar").forEach((el) => observador.observe(el));
 
 $("anio").textContent = new Date().getFullYear();
+
+// ---------- Visor de videos ----------
+const videoVisor = $("videoVisor");
+function abrirVideo(p) {
+  const info = leerVideo(p.video);
+  if (!info) return;
+  $("videoTitulo").textContent = p.nombre;
+  $("videoPrecio").textContent = formatearPrecio(p.precio);
+  const marco = $("videoMarco");
+  marco.classList.toggle("vertical", info.vertical);
+  marco.innerHTML = htmlVideo(info, true);
+  $("videoPedir").dataset.id = p.id;
+  videoVisor.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function cerrarVideo() {
+  videoVisor.hidden = true;
+  $("videoMarco").innerHTML = ""; // corta el sonido
+  document.body.style.overflow = "";
+}
+$("videoCerrar").addEventListener("click", cerrarVideo);
+videoVisor.addEventListener("click", (e) => { if (e.target === videoVisor) cerrarVideo(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !videoVisor.hidden) cerrarVideo(); });
+$("videoPedir").addEventListener("click", () => {
+  const p = productos.find((x) => x.id === $("videoPedir").dataset.id);
+  if (!p) return;
+  cambiarCantidad(p.id, 1);
+  avisar(`${p.nombre} agregado a tu pedido`);
+  cerrarVideo();
+});

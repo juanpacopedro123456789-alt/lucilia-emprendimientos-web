@@ -30,6 +30,7 @@ lista.forEach((p, i) => {
   if (!p.id) problemas.push(`${cual}: le falta el id`);
   if (!p.nombre || !String(p.nombre).trim()) problemas.push(`${cual}: le falta el nombre`);
   if (typeof p.precio !== "number" || !isFinite(p.precio) || p.precio < 0) problemas.push(`${cual}: el precio no es un número`);
+  if (p.video !== undefined && typeof p.video !== "string") problemas.push(`${cual}: el link del video tiene que ir entre comillas`);
 });
 
 if (problemas.length) {

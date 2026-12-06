@@ -311,6 +311,17 @@
     <button class="visor__flecha visor__sig" id="visorSig" aria-label="Foto siguiente"><svg class="icono" aria-hidden="true"><use href="#i-der"/></svg></button>
   </div>
 
+  <div class="video-visor" id="videoVisor" role="dialog" aria-modal="true" aria-labelledby="videoTitulo" hidden>
+    <div class="video-visor__caja">
+      <button class="video-visor__cerrar" id="videoCerrar" aria-label="Cerrar video"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+      <div class="video-visor__marco" id="videoMarco"></div>
+      <div class="video-visor__pie">
+        <div><h3 id="videoTitulo"></h3><span class="precio" id="videoPrecio"></span></div>
+        <button type="button" class="btn btn--acento btn--chico" id="videoPedir">Agregar</button>
+      </div>
+    </div>
+  </div>
+
   <div class="pago" id="pago" role="dialog" aria-modal="true" aria-labelledby="pagoTitulo" hidden>
     <div class="pago__caja">
       <button class="pago__cerrar" id="pagoCerrar" aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
