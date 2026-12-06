@@ -142,8 +142,8 @@ input:focus-visible + .interruptor { outline: 3px solid var(--acento); outline-o
 .campo { display: grid; gap: .45rem; }
 .campo__titulo { font-weight: 800; font-size: .95rem; }
 .campo__titulo em { font-weight: 600; color: var(--texto-suave); }
-.campo input[type=text], .campo textarea, #categoriaNueva { font: inherit; padding: .75rem .9rem; border-radius: 12px; border: 1.5px solid var(--borde); background: var(--fondo); width: 100%; resize: vertical; transition: border-color var(--t), background var(--t); }
-.campo input[type=text]:focus, .campo textarea:focus, #categoriaNueva:focus { outline: none; border-color: var(--acento); background: #fff; }
+.campo input[type=text], .campo input[type=url], .campo textarea, #categoriaNueva { font: inherit; padding: .75rem .9rem; border-radius: 12px; border: 1.5px solid var(--borde); background: var(--fondo); width: 100%; resize: vertical; transition: border-color var(--t), background var(--t); }
+.campo input[type=text]:focus, .campo input[type=url]:focus, .campo textarea:focus, #categoriaNueva:focus { outline: none; border-color: var(--acento); background: #fff; }
 .precio-campo input[type=text] { border: 0 !important; background: none !important; padding: .6rem; }
 .ayuda { color: var(--texto-suave); }
 .ayuda b { color: var(--principal-osc); }
