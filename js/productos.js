@@ -6,12 +6,11 @@ window.PRODUCTOS_VERSION = "2026-12-05T14:36:17";
 window.PRODUCTOS_BASE = [
   {
     "id": "p1",
-    "nombre": "Set de tag aromático",
+    "nombre": "Set Regalo: Tag Aromático + Spray 20 ml",
     "categoria": "Aromas",
-    "precio": 15000,
+    "precio": 6000,
     "imagen": "img/lucilia-set-tag-aromatico.webp",
-    "descripcion": "Flores de yeso con aromatizante, en caja lista para regalar.",
-    "disponible": true
+    "descripcion": "Presentación lista para regalar en caja. Incluye un tag artesanal de yeso, spray aromatizante de 20 ml para recargarlo y tarjeta de instrucciones.",
   },
   {
     "id": "p2",
@@ -19,25 +18,25 @@ window.PRODUCTOS_BASE = [
     "categoria": "Aromas",
     "precio": 3000,
     "imagen": "img/lucilia-tag-aromaticos.webp",
-    "descripcion": "Piezas de yeso para perfumar placares, cajones y rincones.",
+    "descripcion": "Tag artesanal perfumado con cordón de yute y cuenta de madera. Se entrega en bolsita de celofán con tarjeta de instrucciones. Ideal para placares, cajones o el auto.",
     "disponible": true
   },
   {
     "id": "p3",
-    "nombre": "Bandejas ovaladas chicas",
+    "nombre": "Bandeja Nórdica Ovalada",
     "categoria": "Deco hogar",
-    "precio": 3000,
+    "precio": 4000,
     "imagen": "img/lucilia-bandejas-ovaladas-chicas.webp",
-    "descripcion": "Terminación marmolada en distintos colores.",
+    "descripcion": "Bandeja decorativa artesanal en yeso con acabado liso o marmolado único. Ideal como joyero, base para velas, difusores o decoración de baño y recibidor.",
     "disponible": true
   },
   {
     "id": "p4",
-    "nombre": "Bandejas grandes",
+    "nombre": "Bandejas ovaladas grandes con bordes de burbujas ",
     "categoria": "Deco hogar",
-    "precio": 3000,
+    "precio": 7000,
     "imagen": "img/lucilia-bandejas-grandes.webp",
-    "descripcion": "Bandejas ovaladas con borde, lisas o marmoladas.",
+    "descripcion":"Bandeja artesanal de gran tamaño con relieve de perlas en el contorno, disponible lisa o marmolada. Ideal como centro de mesa, base para difusores, velas o detalles de deco hogar.",
     "disponible": true
   },
   {
@@ -46,88 +45,88 @@ window.PRODUCTOS_BASE = [
     "categoria": "Deco hogar",
     "precio": 3000,
     "imagen": "img/lucilia-bandejas-redondas.webp",
-    "descripcion": "Borde ondulado y colores marmolados.",
+    "descripcion":"Bandeja decorativa artesanal en yeso con acabado liso o marmolado único. Ideal como joyero, base para velas, difusores o decoración de baño y recibidor.",
     "disponible": true
   },
   {
     "id": "p6",
-    "nombre": "Floreros",
+    "nombre": "Florero Nórdico Acanalado",
     "categoria": "Deco hogar",
-    "precio": 3000,
+    "precio": 4000,
     "imagen": "img/lucilia-floreros.webp",
-    "descripcion": "Floreros acanalados para flores secas.",
+    "descripcion": "Florero artesanal de yeso con diseño acanalado y efecto marmolado único.",
     "disponible": true
   },
   {
     "id": "p7",
-    "nombre": "Macetitas",
+    "nombre": "Macetitas,cuencos y portavelas nordicos",
     "categoria": "Deco hogar",
     "precio": 3000,
     "imagen": "img/lucilia-macetitas.webp",
-    "descripcion": "Macetas chicas para suculentas y cactus.",
+    "descripcion": "Pieza artesanal de yeso de estilo nórdico. Ideal como mini maceta para suculentas, portavela o alhajero. Disponibles lisos o con efecto marmolado único.",
     "disponible": true
   },
   {
     "id": "p8",
     "nombre": "Portavelas Flor de loto",
     "categoria": "Deco hogar",
-    "precio": 3000,
+    "precio": 3500,
     "imagen": "img/lucilia-flor-de-loto.webp",
-    "descripcion": "Portavelas con forma de flor de loto.",
+    "descripcion": "Portavela artesanal de yeso con diseño de flor de loto, disponible liso o con acabado marmolado único. Ideal para velas de noche, alhajero o rincón de relax.",
     "disponible": true
   },
   {
     "id": "p9",
-    "nombre": "Florero + portavela",
+    "nombre":"Set Deco: Bandeja + Florero + Portavela",
     "categoria": "Deco hogar",
-    "precio": 3000,
+    "precio": 12000,
     "imagen": "img/lucilia-florero-y-portavela.webp",
-    "descripcion": "Pequeños detalles que hacen hogar.",
+    "descripcion":"Set artesanal de 3 piezas de estilo nórdico en yeso con acabado marmolado haciendo juego. Incluye bandeja decorativa, florero acanalado  y portavela flor de loto.",
     "disponible": true
   },
   {
     "id": "p10",
     "nombre": "Porta sahumerios Mano de Fátima",
     "categoria": "Sahumerios",
-    "precio": 3000,
+    "precio": 3500,
     "imagen": "img/lucilia-porta-sahumerios-mano-de-fatima.webp",
-    "descripcion": "Mano de Fátima de yeso para sahumerios.",
+    "descripcion": "Porta sahumerio artesanal de yeso con diseño en relieve de Mano de Fátima y acabado marmolado único. Protegido y barnizado para limpiar fácilmente las cenizas.",
     "disponible": true
   },
   {
     "id": "p11",
     "nombre": "Porta sahumerios con frases",
     "categoria": "Sahumerios",
-    "precio": 3000,
+    "precio": 4000,
     "imagen": "img/lucilia-porta-sahumerios-con-flor.webp",
-    "descripcion": "Base alargada con frases grabadas, como «Supera tus límites».",
+    "descripcion":"Porta sahumerio artesanal alargado en yeso con frases inspiradoras en relieve y efecto marmolado único. Barnizado para recoger y limpiar fácilmente las cenizas.",
     "disponible": true
   },
   {
     "id": "p12",
-    "nombre": "Set Team Verde / Team Lila",
+    "nombre""Set Deco Aromático (3 Piezas)"
     "categoria": "Sahumerios",
-    "precio": 3000,
+    "precio": 10000,
     "imagen": "img/lucilia-set-team-verde-lila.webp",
-    "descripcion": "Set con bandeja, macetitas y porta sahumerio.",
+    "descripcion":"Set artesanal de 3 piezas de estilo nórdico en yeso haciendo juego. Incluye bandeja ovalada, portavela y porta sahumerio Mano de Fátima o tag aromático a elección.",
     "disponible": true
   },
   {
     "id": "p13",
-    "nombre": "Kit Bichitos Mágicos para pintar",
+    "nombre": "Kit Maxi Bichitos Mágicos (8 figuras grandes)",
     "categoria": "Kits creativos",
-    "precio": 3000,
+    "precio": 10000,
     "imagen": "img/lucilia-kit-bichitos-magicos.webp",
-    "descripcion": "Bichitos de yeso + pinturas + pincel. Ideal para cumpleaños y souvenirs.",
+    "descripcion":"Set creativo XL ideal para regalar. Incluye 8 figuras grandes de yeso (mariposas, abejas, libélulas y vaquitas de san Antonio), 6 potes de pinturas,2 pinceles y dibujo para colorear."
     "disponible": true
   },
   {
     "id": "p14",
-    "nombre": "Box para pintar",
+    "nombre": "Kit creativo para pintar",
     "categoria": "Kits creativos",
-    "precio": 3000,
+    "precio": 4000,
     "imagen": "img/lucilia-box-para-pintar.webp",
-    "descripcion": "Una caja llena de piezas para que los chicos pinten.",
+    "descripcion": "Kit listo para regalar en bolsita con cierre personalizado. Incluye 2 figuras temáticas de yeso (Stitch, Espacio, animales y más), 3 potes de pintura, 1 pincel y dibujo para colorear. Consultá precios especiales por cantidad para souvenirs.",
     "disponible": true
   },
   {
