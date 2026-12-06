@@ -51,7 +51,7 @@ document.addEventListener("click", (e) => {
   if (a) {
     const destino = { publicar: "modalPublicar", precios: "modalPrecios", mas: "modalMas" }[a.dataset.abrir];
     if (destino === "modalPrecios") actualizarEjemplo();
-    if (destino === "modalPublicar") { $("descargado").hidden = true; $("copiado").hidden = true; pintarVideosPendientes(); }
+    if (destino === "modalPublicar") { $("descargado").hidden = true; $("copiado").hidden = true; }
     if (destino) abrir(destino);
   }
 });
@@ -261,245 +261,41 @@ function actualizarPrevia() {
   $("previaDesc").textContent = form.descripcion.value.trim();
   $("previaCat").textContent = categoriaActual || "Categoría";
   $("previaOculto").hidden = form.disponible.checked;
-  $("previaVideo").hidden = !videoActual;
+  $("previaVideo").hidden = !leerVideo(form.video.value);
 }
 
-// ---------- Videos de productos ----------
-// El video se achica en el navegador y queda guardado en esta compu hasta que
-// se sube a la carpeta videos/ de GitHub (paso que aparece en "Publicar cambios").
-let videoActual = "";      // ruta que se guarda en el producto, ej: videos/florero-abc.mp4
-let videoUrlTemporal = ""; // para la vista previa
-const MAX_SEGUNDOS = 61;
-const MAX_BYTES = 24 * 1024 * 1024;
-
-const bdVideos = (() => {
-  let bd;
-  const abrirBD = () => bd || (bd = new Promise((ok, mal) => {
-    const r = indexedDB.open("lucilia_videos", 1);
-    r.onupgradeneeded = () => r.result.createObjectStore("pendientes");
-    r.onsuccess = () => ok(r.result);
-    r.onerror = () => mal(r.error);
-  }));
-  const operar = (modo, fn) => abrirBD().then((db) => new Promise((ok, mal) => {
-    const t = db.transaction("pendientes", modo);
-    const req = fn(t.objectStore("pendientes"));
-    t.oncomplete = () => ok(req && req.result);
-    t.onerror = () => mal(t.error);
-  }));
-  return {
-    guardar: (nombre, datos) => operar("readwrite", (st) => st.put(datos, nombre)),
-    leer: (nombre) => operar("readonly", (st) => st.get(nombre)),
-    borrar: (nombre) => operar("readwrite", (st) => st.delete(nombre)),
-    nombres: () => operar("readonly", (st) => st.getAllKeys()),
-  };
-})();
-
-function nombreArchivo(ruta) { return String(ruta).replace(/^videos\//, ""); }
-
-function slug(texto) {
-  return String(texto || "producto").normalize("NFD").replace(/[̀-ͯ]/g, "")
-    .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30) || "producto";
-}
-
-async function achicarVideo(archivo, progreso) {
-  const url = URL.createObjectURL(archivo);
-  const v = document.createElement("video");
-  v.src = url;
-  v.playsInline = true;
-  v.preload = "auto";
-  try {
-    await new Promise((ok, mal) => { v.onloadedmetadata = ok; v.onerror = () => mal(new Error("formato")); });
-    if (!isFinite(v.duration) || v.duration > MAX_SEGUNDOS) throw new Error("largo");
-    const tipoOriginal = (archivo.type || "").toLowerCase();
-    // Si ya es chico y en un formato que anda en todos lados, se usa tal cual
-    if (archivo.size <= 12 * 1024 * 1024 && /mp4/.test(tipoOriginal)) return { blob: archivo, ext: "mp4" };
-    if (typeof MediaRecorder === "undefined" || !HTMLCanvasElement.prototype.captureStream) {
-      if (archivo.size <= MAX_BYTES && /mp4|webm/.test(tipoOriginal)) return { blob: archivo, ext: tipoOriginal.includes("webm") ? "webm" : "mp4" };
-      throw new Error("navegador");
-    }
-    const escala = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight));
-    const w = Math.max(2, Math.round((v.videoWidth * escala) / 2) * 2);
-    const h = Math.max(2, Math.round((v.videoHeight * escala) / 2) * 2);
-    const lienzo = document.createElement("canvas");
-    lienzo.width = w; lienzo.height = h;
-    const ctx = lienzo.getContext("2d");
-    const flujo = lienzo.captureStream(30);
-    let audio = null;
-    try {
-      audio = new (window.AudioContext || window.webkitAudioContext)();
-      const origen = audio.createMediaElementSource(v);
-      const destino = audio.createMediaStreamDestination();
-      origen.connect(destino); // va a la grabación, no a los parlantes
-      destino.stream.getAudioTracks().forEach((t) => flujo.addTrack(t));
-    } catch (e) { audio = null; }
-    const tipos = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
-    const mime = tipos.find((t) => MediaRecorder.isTypeSupported(t)) || "";
-    const grabador = new MediaRecorder(flujo, { mimeType: mime || undefined, videoBitsPerSecond: 1500000, audioBitsPerSecond: 96000 });
-    const partes = [];
-    grabador.ondataavailable = (e) => { if (e.data && e.data.size) partes.push(e.data); };
-    const terminado = new Promise((ok) => (grabador.onstop = ok));
-    let activo = true;
-    const dibujar = () => {
-      if (!activo) return;
-      ctx.drawImage(v, 0, 0, w, h);
-      progreso(Math.min(1, v.currentTime / v.duration));
-      if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(dibujar);
-      else requestAnimationFrame(dibujar);
-    };
-    if (audio && audio.state === "suspended") await audio.resume().catch(() => {});
-    grabador.start(1000);
-    try { await v.play(); } catch (e) { v.muted = true; await v.play(); }
-    dibujar();
-    await new Promise((ok) => { v.onended = ok; });
-    activo = false;
-    grabador.stop();
-    await terminado;
-    if (audio) audio.close().catch(() => {});
-    const tipo = (mime || partes[0]?.type || "video/webm").split(";")[0];
-    return { blob: new Blob(partes, { type: tipo }), ext: tipo.includes("mp4") ? "mp4" : "webm" };
-  } finally {
-    v.pause();
-    v.removeAttribute("src");
-    URL.revokeObjectURL(url);
-  }
-}
-
-async function mostrarVideoElegido() {
-  const vid = $("videoElegido");
-  if (videoUrlTemporal) { URL.revokeObjectURL(videoUrlTemporal); videoUrlTemporal = ""; }
-  $("videoProceso").hidden = true;
-  const clip = $("previaClip");
-  if (!videoActual) {
-    vid.hidden = true;
-    vid.removeAttribute("src");
-    clip.hidden = true;
-    clip.removeAttribute("src");
-    $("videoVacio").hidden = false;
-    $("videoAcciones").hidden = true;
-    $("zonaVideo").classList.remove("con-video");
-    actualizarPrevia();
+// ---------- Video del producto (link de Instagram, TikTok o YouTube) ----------
+let videoMostrado = null;
+function mostrarVideoPrevia() {
+  const info = leerVideo(form.video.value.trim());
+  if (!info) {
+    $("videoPrevia").hidden = true;
+    $("videoPreviaMarco").innerHTML = "";
+    videoMostrado = null;
     return;
   }
-  let src = videoActual;
-  let estado = "Video listo";
-  if (/^videos\//.test(videoActual)) {
-    const pendiente = await bdVideos.leer(nombreArchivo(videoActual)).catch(() => null);
-    if (pendiente && pendiente.blob) {
-      videoUrlTemporal = URL.createObjectURL(pendiente.blob);
-      src = videoUrlTemporal;
-      estado = `Video listo (${(pendiente.blob.size / 1048576).toFixed(1)} MB). Se sube cuando toques "Publicar cambios".`;
-    } else {
-      estado = "Video ya subido a tu página";
-    }
-  }
-  $("videoVacio").hidden = true;
-  vid.src = src;
-  vid.hidden = false;
-  vid.play().catch(() => {});
-  clip.src = src;
-  clip.hidden = false;
-  clip.play().catch(() => {});
-  $("zonaVideo").classList.add("con-video");
-  $("videoEstado").textContent = estado;
-  $("videoAcciones").hidden = false;
-  actualizarPrevia();
+  if (videoMostrado === info.embed) return;
+  videoMostrado = info.embed;
+  const marco = $("videoPreviaMarco");
+  marco.classList.toggle("vertical", info.vertical);
+  marco.innerHTML = htmlVideo(info, false).replace("autoplay=1", "autoplay=0");
+  $("videoPrevia").hidden = false;
 }
-
-$("archivoVideo").addEventListener("change", async (e) => {
-  const archivo = e.target.files[0];
-  e.target.value = "";
-  if (!archivo) return;
-  limpiarError("video");
-  if (!/^video\//.test(archivo.type) && !/\.(mp4|mov|webm|m4v)$/i.test(archivo.name)) {
-    mostrarError("video", "Ese archivo no es un video.");
-    return;
-  }
-  $("videoVacio").hidden = true;
-  $("videoElegido").hidden = true;
-  $("videoAcciones").hidden = true;
-  $("videoProceso").hidden = false;
-  $("videoProcesoTexto").textContent = "Achicando el video…";
-  $("videoBarra").style.width = "0%";
-  form.querySelector('button[type="submit"]').disabled = true;
-  try {
-    const { blob, ext } = await achicarVideo(archivo, (x) => {
-      $("videoBarra").style.width = Math.round(x * 100) + "%";
-      $("videoProcesoTexto").textContent = `Achicando el video… ${Math.round(x * 100)}%`;
-    });
-    if (blob.size > MAX_BYTES) throw new Error("pesado");
-    const nombre = `${slug(form.nombre.value)}-${Date.now().toString(36)}.${ext}`;
-    await bdVideos.guardar(nombre, { blob, fecha: Date.now() });
-    videoActual = "videos/" + nombre;
-  } catch (err) {
-    const msj = {
-      largo: "El video dura más de 1 minuto. Recortalo en el celular y probá de nuevo.",
-      formato: "No pudimos abrir ese video. Probá con otro o grabalo de nuevo.",
-      navegador: "Este navegador no puede achicar videos. Probá desde Chrome.",
-      pesado: "El video quedó muy pesado. Probá con uno más corto.",
-    }[err.message] || "No se pudo preparar el video. Probá de nuevo.";
-    mostrarError("video", msj);
-  } finally {
-    form.querySelector('button[type="submit"]').disabled = false;
-    mostrarVideoElegido();
-  }
+form.video.addEventListener("input", () => {
+  const problema = problemaVideo(form.video.value);
+  if (problema && form.video.value.trim().length > 12) mostrarError("video", problema);
+  else limpiarError("video");
+  mostrarVideoPrevia();
 });
-$("videoCambiar").addEventListener("click", () => $("archivoVideo").click());
+form.video.addEventListener("change", () => {
+  const problema = problemaVideo(form.video.value);
+  if (problema) mostrarError("video", problema);
+});
 $("videoQuitar").addEventListener("click", () => {
-  videoActual = "";
+  form.video.value = "";
   limpiarError("video");
-  mostrarVideoElegido();
-});
-$("zonaVideo").addEventListener("dragover", (e) => { e.preventDefault(); $("zonaVideo").classList.add("arrastrando"); });
-$("zonaVideo").addEventListener("dragleave", () => $("zonaVideo").classList.remove("arrastrando"));
-$("zonaVideo").addEventListener("drop", (e) => {
-  e.preventDefault();
-  $("zonaVideo").classList.remove("arrastrando");
-  const archivo = e.dataTransfer.files[0];
-  if (!archivo) return;
-  const dt = new DataTransfer();
-  dt.items.add(archivo);
-  $("archivoVideo").files = dt.files;
-  $("archivoVideo").dispatchEvent(new Event("change"));
-});
-
-// Videos que faltan subir: los que usa algún producto y siguen guardados en esta compu
-async function videosPendientes() {
-  const nombres = await bdVideos.nombres().catch(() => []);
-  const usados = new Set(productos.map((p) => p.video).filter((v) => /^videos\//.test(v || "")).map(nombreArchivo));
-  for (const n of nombres) if (!usados.has(n)) await bdVideos.borrar(n).catch(() => {});
-  return nombres.filter((n) => usados.has(n));
-}
-async function pintarVideosPendientes() {
-  const lista = await videosPendientes();
-  $("videosPendientes").hidden = lista.length === 0;
-  $("videosSubidos").checked = false;
-  $("listaVideosPendientes").innerHTML = lista.map((n) => `<li><svg class="ico"><use href="#i-video"/></svg>${escaparHTML(n)}</li>`).join("");
-}
-if (typeof PUBLICAR !== "undefined" && PUBLICAR.repositorio) {
-  $("btnCarpetaVideos").href = PUBLICAR.repositorio.replace(/\/$/, "") + "/upload/main/videos";
-}
-$("btnBajarVideos").addEventListener("click", async () => {
-  const lista = await videosPendientes();
-  for (const n of lista) {
-    const d = await bdVideos.leer(n);
-    if (!d) continue;
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(d.blob);
-    a.download = n;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    await new Promise((r) => setTimeout(r, 600));
-  }
-  avisar("Videos descargados. Ahora abrí la carpeta de videos y arrastralos.");
-});
-$("videosSubidos").addEventListener("change", async (e) => {
-  if (!e.target.checked) return;
-  const lista = await videosPendientes();
-  for (const n of lista) await bdVideos.borrar(n).catch(() => {});
-  $("videosPendientes").hidden = true;
-  avisar("¡Listo! Ahora seguí con tus productos.");
+  mostrarVideoPrevia();
+  actualizarPrevia();
 });
 
 function abrirEditor(p) {
@@ -511,8 +307,8 @@ function abrirEditor(p) {
   form.precio.value = d.precio === "" ? "" : Number(d.precio) || 0;
   form.descripcion.value = d.descripcion || "";
   form.disponible.checked = d.disponible !== false;
-  videoActual = /^videos\//.test(d.video || "") ? d.video : "";
-  $("videoProceso").hidden = true;
+  form.video.value = d.video || "";
+  videoMostrado = null;
   categoriaActual = d.categoria || "";
   $("categoriaNueva").hidden = true;
   $("categoriaNueva").value = "";
@@ -522,7 +318,7 @@ function abrirEditor(p) {
   mostrarFoto(d.imagen);
   pintarChipsCategoria();
   actualizarPrevia();
-  mostrarVideoElegido();
+  mostrarVideoPrevia();
   abrir("modalEditor");
 }
 $("btnNuevo").addEventListener("click", () => abrirEditor(null));
@@ -547,7 +343,9 @@ form.addEventListener("submit", (e) => {
   if (!nombre) { mostrarError("nombre", "Escribí el nombre del producto."); ok = false; }
   if (!categoriaActual) { mostrarError("categoria", "Elegí una categoría o creá una nueva."); ok = false; }
   if (!precio) { mostrarError("precio", "Escribí el precio (solo números)."); ok = false; }
-  const video = videoActual;
+  const video = form.video.value.trim();
+  const problema = problemaVideo(video);
+  if (problema) { mostrarError("video", problema); ok = false; }
   if (!ok) {
     const primero = form.querySelector(".con-error");
     if (primero) primero.scrollIntoView({ behavior: "smooth", block: "center" });

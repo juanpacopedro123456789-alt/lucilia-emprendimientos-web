@@ -158,26 +158,13 @@
           <!-- Video -->
           <div class="campo">
             <span class="campo__titulo">6. Video <em>(opcional)</em></span>
-            <label class="zona-foto zona-video" id="zonaVideo">
-              <input type="file" accept="video/*" id="archivoVideo" hidden>
-              <span class="zona-foto__vacia" id="videoVacio">
-                <svg class="ico ico--grande"><use href="#i-video"/></svg>
-                <strong>Tocá acá para subir un video</strong>
-                <small>Hasta 1 minuto. Lo achicamos solo para que la página cargue rápido.</small>
-              </span>
-              <span class="video-proceso" id="videoProceso" hidden>
-                <span class="video-proceso__texto" id="videoProcesoTexto">Preparando el video…</span>
-                <span class="barra"><span id="videoBarra"></span></span>
-                <small>No cierres esta ventana</small>
-              </span>
-              <video class="zona-video__previa" id="videoElegido" muted loop playsinline hidden></video>
-            </label>
-            <div class="video-acciones" id="videoAcciones" hidden>
-              <small class="video-estado" id="videoEstado"></small>
-              <button type="button" class="accion" id="videoCambiar"><svg class="ico"><use href="#i-video"/></svg>Cambiar</button>
+            <input type="url" name="video" placeholder="Pegá el link de un Reel de Instagram, TikTok o YouTube" autocomplete="off" inputmode="url">
+            <small class="ayuda">En Instagram: abrí el Reel, tocá los tres puntitos y elegí <b>Copiar enlace</b>. Después pegalo acá.</small>
+            <small class="error" data-error="video"></small>
+            <div class="video-previa" id="videoPrevia" hidden>
+              <div class="video-previa__marco" id="videoPreviaMarco"></div>
               <button type="button" class="accion" id="videoQuitar"><svg class="ico"><use href="#i-cerrar"/></svg>Quitar video</button>
             </div>
-            <small class="error" data-error="video"></small>
           </div>
 
           <!-- Visible -->
@@ -192,7 +179,7 @@
         <aside class="vista-previa" aria-label="Vista previa">
           <span class="campo__titulo">Así se va a ver en tu página</span>
           <article class="tarjeta-previa">
-            <div class="tarjeta-previa__foto" id="previaFoto"><span class="tarjeta-previa__cat" id="previaCat">Categoría</span><video class="tarjeta-previa__clip" id="previaClip" muted loop playsinline hidden></video><span class="insignia-video" id="previaVideo" hidden><svg class="ico-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver video</span></div>
+            <div class="tarjeta-previa__foto" id="previaFoto"><span class="tarjeta-previa__cat" id="previaCat">Categoría</span><span class="insignia-video" id="previaVideo" hidden><svg class="ico-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver video</span></div>
             <div class="tarjeta-previa__info">
               <h3 id="previaNombre">Nombre del producto</h3>
               <p id="previaDesc"></p>
@@ -217,16 +204,6 @@
       <button type="button" class="modal__cerrar" data-cerrar aria-label="Cerrar"><svg class="ico"><use href="#i-cerrar"/></svg></button>
     </header>
     <div class="modal__cuerpo">
-      <div class="videos-pendientes" id="videosPendientes" hidden>
-        <strong>Primero: subí los videos nuevos</strong>
-        <p>Estos videos todavía no están en tu página. Descargalos, tocá <b>Abrir la carpeta de videos</b>, arrastralos ahí y tocá el botón verde <b>Commit changes</b>.</p>
-        <ul id="listaVideosPendientes"></ul>
-        <div class="videos-pendientes__botones">
-          <button type="button" class="btn btn--principal btn--chico" id="btnBajarVideos"><svg class="ico"><use href="#i-bajar"/></svg><span>Descargar videos</span></button>
-          <a class="btn btn--suave btn--chico" id="btnCarpetaVideos" href="https://github.com" target="_blank" rel="noopener"><svg class="ico"><use href="#i-externo"/></svg><span>Abrir la carpeta de videos</span></a>
-        </div>
-        <label class="videos-pendientes__listo"><input type="checkbox" id="videosSubidos"> Ya los subí</label>
-      </div>
       <ol class="guia">
         <li>
           <span class="guia__num">1</span>
