@@ -2,7 +2,7 @@
 // LISTA DE PRODUCTOS DE LUCILIA EMPRENDIMIENTOS
 // Generado desde el panel el 5/12/2026, 11:36:17
 // =====================================================
-window.PRODUCTOS_VERSION = "2026-12-05T14:36:17";
+window.PRODUCTOS_VERSION = "2026-12-06T15:25:00";
 window.PRODUCTOS_BASE = [
   {
     "id": "p1",
@@ -11,6 +11,7 @@ window.PRODUCTOS_BASE = [
     "precio": 6000,
     "imagen": "img/lucilia-set-tag-aromatico.webp",
     "descripcion": "Presentación lista para regalar en caja. Incluye un tag artesanal de yeso, spray aromatizante de 20 ml para recargarlo y tarjeta de instrucciones.",
+    "disponible": true
   },
   {
     "id": "p2",
@@ -36,7 +37,7 @@ window.PRODUCTOS_BASE = [
     "categoria": "Deco hogar",
     "precio": 7000,
     "imagen": "img/lucilia-bandejas-grandes.webp",
-    "descripcion":"Bandeja artesanal de gran tamaño con relieve de perlas en el contorno, disponible lisa o marmolada. Ideal como centro de mesa, base para difusores, velas o detalles de deco hogar.",
+    "descripcion": "Bandeja artesanal de gran tamaño con relieve de perlas en el contorno, disponible lisa o marmolada. Ideal como centro de mesa, base para difusores, velas o detalles de deco hogar.",
     "disponible": true
   },
   {
@@ -45,7 +46,7 @@ window.PRODUCTOS_BASE = [
     "categoria": "Deco hogar",
     "precio": 3000,
     "imagen": "img/lucilia-bandejas-redondas.webp",
-    "descripcion":"Bandeja decorativa artesanal en yeso con acabado liso o marmolado único. Ideal como joyero, base para velas, difusores o decoración de baño y recibidor.",
+    "descripcion": "Bandeja decorativa artesanal en yeso con acabado liso o marmolado único. Ideal como joyero, base para velas, difusores o decoración de baño y recibidor.",
     "disponible": true
   },
   {
@@ -77,11 +78,11 @@ window.PRODUCTOS_BASE = [
   },
   {
     "id": "p9",
-    "nombre":"Set Deco: Bandeja + Florero + Portavela",
+    "nombre": "Set Deco: Bandeja + Florero + Portavela",
     "categoria": "Deco hogar",
     "precio": 12000,
     "imagen": "img/lucilia-florero-y-portavela.webp",
-    "descripcion":"Set artesanal de 3 piezas de estilo nórdico en yeso con acabado marmolado haciendo juego. Incluye bandeja decorativa, florero acanalado  y portavela flor de loto.",
+    "descripcion": "Set artesanal de 3 piezas de estilo nórdico en yeso con acabado marmolado haciendo juego. Incluye bandeja decorativa, florero acanalado  y portavela flor de loto.",
     "disponible": true
   },
   {
@@ -99,16 +100,16 @@ window.PRODUCTOS_BASE = [
     "categoria": "Sahumerios",
     "precio": 4000,
     "imagen": "img/lucilia-porta-sahumerios-con-flor.webp",
-    "descripcion":"Porta sahumerio artesanal alargado en yeso con frases inspiradoras en relieve y efecto marmolado único. Barnizado para recoger y limpiar fácilmente las cenizas.",
+    "descripcion": "Porta sahumerio artesanal alargado en yeso con frases inspiradoras en relieve y efecto marmolado único. Barnizado para recoger y limpiar fácilmente las cenizas.",
     "disponible": true
   },
   {
     "id": "p12",
-    "nombre""Set Deco Aromático (3 Piezas)"
+    "nombre": "Set Deco Aromático (3 Piezas)",
     "categoria": "Sahumerios",
     "precio": 10000,
     "imagen": "img/lucilia-set-team-verde-lila.webp",
-    "descripcion":"Set artesanal de 3 piezas de estilo nórdico en yeso haciendo juego. Incluye bandeja ovalada, portavela y porta sahumerio Mano de Fátima o tag aromático a elección.",
+    "descripcion": "Set artesanal de 3 piezas de estilo nórdico en yeso haciendo juego. Incluye bandeja ovalada, portavela y porta sahumerio Mano de Fátima o tag aromático a elección.",
     "disponible": true
   },
   {
@@ -117,7 +118,7 @@ window.PRODUCTOS_BASE = [
     "categoria": "Kits creativos",
     "precio": 10000,
     "imagen": "img/lucilia-kit-bichitos-magicos.webp",
-    "descripcion":"Set creativo XL ideal para regalar. Incluye 8 figuras grandes de yeso (mariposas, abejas, libélulas y vaquitas de san Antonio), 6 potes de pinturas,2 pinceles y dibujo para colorear."
+    "descripcion": "Set creativo XL ideal para regalar. Incluye 8 figuras grandes de yeso (mariposas, abejas, libélulas y vaquitas de san Antonio), 6 potes de pinturas,2 pinceles y dibujo para colorear.",
     "disponible": true
   },
   {
