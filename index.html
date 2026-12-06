@@ -311,6 +311,34 @@
     <button class="visor__flecha visor__sig" id="visorSig" aria-label="Foto siguiente"><svg class="icono" aria-hidden="true"><use href="#i-der"/></svg></button>
   </div>
 
+  <div class="pago" id="pago" role="dialog" aria-modal="true" aria-labelledby="pagoTitulo" hidden>
+    <div class="pago__caja">
+      <button class="pago__cerrar" id="pagoCerrar" aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+      <p class="etiqueta">Último paso</p>
+      <h3 id="pagoTitulo">¡Tu pedido está listo!</h3>
+      <p class="pago__monto">Total a transferir <strong id="pagoTotal">$0</strong></p>
+      <ol class="pago__pasos">
+        <li>
+          <span>1</span>
+          <div>
+            <strong>Transferí por Mercado Pago</strong>
+            <p>Desde Mercado Pago o tu banco, transferí el total a este alias:</p>
+            <div class="pago__alias"><code id="pagoAlias"></code><button type="button" class="btn btn--linea btn--chico" id="pagoCopiar">Copiar alias</button></div>
+            <small class="pago__copiado" id="pagoCopiado" hidden>Alias copiado</small>
+          </div>
+        </li>
+        <li>
+          <span>2</span>
+          <div>
+            <strong>Mandanos el pedido por WhatsApp</strong>
+            <p>Se abre WhatsApp con tu pedido escrito. Envialo junto con el comprobante de la transferencia.</p>
+          </div>
+        </li>
+      </ol>
+      <button type="button" class="btn btn--principal pago__enviar" id="pagoEnviar">Enviar pedido por WhatsApp</button>
+    </div>
+  </div>
+
   <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
   <script src="js/config.js"></script>

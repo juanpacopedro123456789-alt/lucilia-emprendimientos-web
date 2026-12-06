@@ -4,7 +4,9 @@
 const CONTACTO = {
   whatsapp: "5493415593078",
   instagram: "lucilia.emprendimientos",
-  tiktok: "https://www.tiktok.com/@lucilia.emprendim"
+  tiktok: "https://www.tiktok.com/@lucilia.emprendim",
+  // Alias de Mercado Pago para que el cliente transfiera el total del pedido
+  aliasPago: "Lu.843.mp"
 };
 
 // ===== Publicación (lo usa el panel admin.html) =====

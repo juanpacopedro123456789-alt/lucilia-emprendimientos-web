@@ -230,10 +230,44 @@ $("formulario").addEventListener("submit", (e) => {
     total += sub;
     lineas.push(`• ${cant} x ${p.nombre} (${formatearPrecio(p.precio)} c/u) = ${formatearPrecio(sub)}`);
   });
-  if (elegidos.length) lineas.push("", `Total estimado: ${formatearPrecio(total)}`);
+  if (elegidos.length) lineas.push("", `Total: ${formatearPrecio(total)}`);
+  if (elegidos.length && CONTACTO.aliasPago) {
+    lineas.push(`Pago: transferencia por Mercado Pago al alias ${CONTACTO.aliasPago}. Te mando el comprobante por acá.`);
+  }
   if (String(d.get("mensaje")).trim()) lineas.push("", `Mensaje: ${d.get("mensaje")}`);
-  abrirPedido(lineas.join("\n"));
+  const texto = lineas.join("\n");
+  if (elegidos.length && CONTACTO.aliasPago) mostrarPago(total, texto);
+  else abrirPedido(texto);
 });
+
+// ---------- Pago por transferencia (Mercado Pago) ----------
+const pago = $("pago");
+let textoPendiente = "";
+function mostrarPago(total, texto) {
+  textoPendiente = texto;
+  $("pagoTotal").textContent = formatearPrecio(total);
+  $("pagoAlias").textContent = CONTACTO.aliasPago;
+  $("pagoCopiado").hidden = true;
+  pago.hidden = false;
+  document.body.style.overflow = "hidden";
+  $("pagoEnviar").focus();
+}
+function cerrarPago() {
+  pago.hidden = true;
+  document.body.style.overflow = "";
+}
+$("pagoCopiar").addEventListener("click", async () => {
+  const ok = await copiarPedido(CONTACTO.aliasPago);
+  $("pagoCopiado").hidden = !ok;
+  avisar(ok ? "Alias copiado. Pegalo en Mercado Pago para transferir" : "No se pudo copiar. Anotá el alias: " + CONTACTO.aliasPago);
+});
+$("pagoEnviar").addEventListener("click", () => {
+  abrirPedido(textoPendiente);
+  cerrarPago();
+});
+$("pagoCerrar").addEventListener("click", cerrarPago);
+pago.addEventListener("click", (e) => { if (e.target === pago) cerrarPago(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !pago.hidden) cerrarPago(); });
 
 // Botón flotante: lleva al formulario del pedido
 $("flotante").addEventListener("click", (e) => {

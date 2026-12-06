@@ -377,3 +377,23 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); margin-bottom: 1rem; }
   .sello__flor { width: 28px; height: 28px; }
   .nota-flotante { font-size: 1.45rem; padding: .75rem 1.3rem; }
 }
+
+/* Ventana de pago por transferencia */
+.pago { position: fixed; inset: 0; z-index: 110; background: rgba(40, 24, 34, .6); display: grid; place-items: center; padding: 1rem; animation: aparecer .25s ease; }
+.pago[hidden] { display: none; }
+.pago__caja { position: relative; width: min(460px, 100%); max-height: calc(100vh - 2rem); overflow-y: auto; background: #fff; border-radius: 24px; padding: 2rem 1.6rem 1.6rem; box-shadow: var(--sombra); text-align: center; }
+.pago__caja h3 { font-family: var(--titulos); font-size: 1.6rem; color: var(--texto); margin-bottom: .6rem; }
+.pago__caja .etiqueta { margin-bottom: .8rem; }
+.pago__cerrar { position: absolute; top: .8rem; right: .8rem; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--texto-suave); background: var(--crema, #fbf6f1); }
+.pago__cerrar .icono { width: 20px; height: 20px; }
+.pago__monto { color: var(--texto-suave); margin-bottom: 1.2rem; }
+.pago__monto strong { display: block; font-family: var(--titulos); font-size: 2.2rem; color: var(--principal-osc); line-height: 1.2; }
+.pago__pasos { list-style: none; display: grid; gap: 1rem; text-align: left; margin-bottom: 1.4rem; }
+.pago__pasos li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: .8rem; align-items: start; }
+.pago__pasos li > span { width: 32px; height: 32px; border-radius: 50%; background: var(--principal-claro); color: var(--principal-osc); font-weight: 800; display: grid; place-items: center; }
+.pago__pasos strong { display: block; color: var(--texto); margin-bottom: .2rem; }
+.pago__pasos p { color: var(--texto-suave); font-size: .92rem; }
+.pago__alias { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .6rem; }
+.pago__alias code { font: 800 1.15rem var(--cuerpo); letter-spacing: .03em; color: var(--texto); background: var(--secundario-claro); padding: .45rem .9rem; border-radius: 12px; }
+.pago__copiado { display: block; margin-top: .4rem; color: var(--secundario-osc); font-weight: 700; }
+.pago__enviar { width: 100%; justify-content: center; }
