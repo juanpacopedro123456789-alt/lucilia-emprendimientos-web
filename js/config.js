@@ -2,7 +2,7 @@
 // Cuando tengas el WhatsApp del emprendimiento, ponelo acá (con 549 + característica + número, sin espacios).
 // Ejemplo: "5493411234567". Si queda vacío, los pedidos se mandan por Instagram.
 const CONTACTO = {
-  whatsapp: "",
+  whatsapp: "5493415593078",
   instagram: "lucilia.emprendimientos",
   tiktok: "https://www.tiktok.com/@lucilia.emprendim"
 };
