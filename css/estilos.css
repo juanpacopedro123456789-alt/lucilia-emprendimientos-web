@@ -260,6 +260,10 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); margin-bottom: 1rem; }
 .pie__redes { display: flex; gap: 1.3rem; font-weight: 800; }
 .pie__redes a:hover { color: #fff; text-decoration: underline; }
 .pie__copy { width: 100%; text-align: center; opacity: .7; border-top: 1px solid rgba(255,255,255,.1); padding-top: 1.3rem; }
+.pie__firma { width: 100%; text-align: center; opacity: .55; font-size: .82rem; margin-top: -.6rem; }
+.pie__firma a { font-weight: 800; text-decoration: underline; text-underline-offset: .2em; }
+.pie__firma a:hover { color: #fff; }
+@media (max-width: 700px) { .pie { padding-bottom: 6.5rem; } } /* que el botón flotante no tape la firma */
 
 /* ---------- Botón flotante y aviso ---------- */
 .flotante { position: fixed; right: 1.3rem; bottom: 1.3rem; z-index: 60; display: flex; align-items: center; gap: .55rem; background: var(--acento); color: #fff; padding: .95rem; border-radius: 999px; font-weight: 800; box-shadow: 0 16px 32px -12px var(--acento); transition: transform var(--t), padding var(--t); }
